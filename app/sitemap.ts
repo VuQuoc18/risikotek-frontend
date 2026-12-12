@@ -1,9 +1,14 @@
 import { MetadataRoute } from "next";
+import { primaryNav, SITE_URL } from "@/lib/site-links";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return [
-    { url: "https://risikotek.com", lastModified, changeFrequency: "monthly", priority: 1.0 },
-    { url: "https://risikotek.com/investigation-galaxy", lastModified, changeFrequency: "monthly", priority: 0.9 },
-  ];
+  return primaryNav.map(({ href }) => ({
+    url: href === "/" ? SITE_URL : `${SITE_URL}${href}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: href === "/" ? 1.0 : 0.8,
+  }));
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { asset } from "@/lib/site-links";
 
 type Mode = "hero" | "galaxy";
 
@@ -136,7 +137,7 @@ export function NetworkStage({ mode }: { mode: Mode }) {
   return (
     <>
       <NetworkCanvas mode={mode} />
-      <img className="hero-wheel" src="/assets/img/data-wheel-white.png" alt="" />
+      <img className="hero-wheel" src={asset("/assets/img/data-wheel-white.png")} alt="" />
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AMALIA_URL, externalProps, primaryNav } from "@/lib/site-links";
+import { AMALIA_URL, asset, externalProps, primaryNav } from "@/lib/site-links";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -12,7 +12,7 @@ export function SiteHeader() {
       <div className="rt-rule" />
       <div className="container header-row">
         <Link className="logo-link" href="/" aria-label="RisikoTek home">
-          <img src="/assets/img/risiko-logo-official.png" alt="RisikoTek" width={154} height={60} />
+          <img src={asset("/assets/img/risiko-logo-official.png")} alt="RisikoTek" width={154} height={60} />
         </Link>
         <nav className="main-nav" aria-label="Primary navigation">
           {primaryNav.map((item) => (

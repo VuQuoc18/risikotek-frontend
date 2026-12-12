@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { NetworkStage } from "@/components/network-canvas";
-import { AMALIA_URL, CONTACT_URL, externalProps, GALAXY_PATH } from "@/lib/site-links";
+import Link from "next/link";
+import { AMALIA_URL, asset, CONTACT_PATH, externalProps, GALAXY_PATH } from "@/lib/site-links";
 
 const description =
   "Investigation Galaxy is RisikoTek's immersive intelligence environment for multi-source intelligence fusion, AI-assisted discovery, natural-language querying, network exploration and desktop or VR visual analytics.";
@@ -75,9 +76,9 @@ export default function InvestigationGalaxyPage() {
               companies, funding, trade, documents, evidence and relationships.
             </p>
             <div className="actions">
-              <a className="btn btn-light" href={CONTACT_URL}>
+              <Link className="btn btn-light" href={CONTACT_PATH}>
                 Request a capability demonstration
-              </a>
+              </Link>
               <a className="btn btn-ghost-light" href={AMALIA_URL} {...externalProps}>
                 Open AMALIA
               </a>
@@ -98,7 +99,7 @@ export default function InvestigationGalaxyPage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="kicker">Direct answer</div>
+              <div className="kicker">Overview</div>
               <h2>What is Investigation Galaxy?</h2>
             </div>
             <p>
@@ -110,8 +111,8 @@ export default function InvestigationGalaxyPage() {
           <div className="direct-answer">
             <strong>Its purpose is to move investigations from fragmented information to connected understanding.</strong>
             <p>
-              The RisikoVR platform presentation describes multi-source intelligence, AI-assisted discovery, immersive
-              visual analytics and structured case management as core components.
+              It brings multi-source intelligence, AI-assisted discovery, immersive visual analytics and structured case
+              management together in one environment.
             </p>
           </div>
         </div>
@@ -132,7 +133,7 @@ export default function InvestigationGalaxyPage() {
           <div className="source-grid">
             {sources.map((s) => (
               <div key={s.title} className="source">
-                <img src="/assets/img/data-wheel-color.png" alt="" />
+                <img src={asset("/assets/img/data-wheel-color.png")} alt="" />
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
@@ -149,8 +150,8 @@ export default function InvestigationGalaxyPage() {
               <h2>Initiate. Ingest. Analyse. Collaborate. Report.</h2>
             </div>
             <p>
-              RisikoVR is described as a structured, end-to-end environment for intelligence and investigative cases.
-              This lifecycle is translated here into a simple visual workflow.
+              A structured, end-to-end environment for intelligence and investigative cases, from the first objective
+              to the final report.
             </p>
           </div>
           <div className="workflow">
@@ -173,9 +174,9 @@ export default function InvestigationGalaxyPage() {
               <h2>Built for relationship-heavy investigations.</h2>
             </div>
             <p>
-              The platform presentation identifies counter-terrorism, organised crime, border and maritime security,
-              critical infrastructure protection and cyber-threat analysis as mission applications. RisikoTek has also
-              described scam/fraud cases as a configurable use case.
+              Investigation Galaxy supports counter-terrorism, organised crime, border and maritime security, critical
+              infrastructure protection and cyber-threat analysis. The same model can be configured for scam and fraud
+              cases.
             </p>
           </div>
           <div className="mission-grid">
@@ -201,9 +202,9 @@ export default function InvestigationGalaxyPage() {
                 representation of the approach, not evidence from a live case.
               </p>
               <div className="actions">
-                <a className="btn btn-primary" href={CONTACT_URL}>
+                <Link className="btn btn-primary" href={CONTACT_PATH}>
                   Request a capability demonstration
-                </a>
+                </Link>
               </div>
             </div>
             <div className="counter-graphic">
@@ -219,25 +220,25 @@ export default function InvestigationGalaxyPage() {
           <div className="section-head">
             <div>
               <div className="kicker">Deployment &amp; roadmap</div>
-              <h2>Separate current deployment positioning from roadmap capabilities.</h2>
+              <h2>Sovereign by design. Clear about what comes next.</h2>
             </div>
             <p>
-              Sovereign deployment options are part of the current positioning. Role-based access, audit trail,
-              encryption and data-classification controls are roadmap capabilities.
+              Investigation Galaxy runs inside the customer&apos;s sovereign boundary. Additional governance controls
+              are on the product roadmap and are labelled as such.
             </p>
           </div>
           <div className="roadmap-grid">
             <div className="roadmap-current">
-              <span className="status-tag status-live">Deployment positioning</span>
+              <span className="status-tag status-live">Deployment model</span>
               <h3>Sovereign deployment</h3>
               <p>
-                On-premises, air-gapped or national-cloud deployment within a sovereign boundary is the presented
-                deployment model.
+                Deployed on-premises, air-gapped or in a national cloud, within the customer&apos;s sovereign
+                boundary.
               </p>
             </div>
             <div className="roadmap-future">
               <span className="status-tag status-roadmap">Roadmap</span>
-              <h3>Capabilities marked as roadmap</h3>
+              <h3>Roadmap capabilities</h3>
               <ul>
                 {roadmap.map((r) => (
                   <li key={r}>{r}</li>
@@ -258,9 +259,9 @@ export default function InvestigationGalaxyPage() {
             </p>
           </div>
           <div className="actions">
-            <a className="btn btn-light" href={CONTACT_URL}>
+            <Link className="btn btn-light" href={CONTACT_PATH}>
               Request a demonstration
-            </a>
+            </Link>
             <a className="btn btn-ghost-light" href={AMALIA_URL} {...externalProps}>
               Open AMALIA
             </a>

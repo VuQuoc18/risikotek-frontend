@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { NetworkStage } from "@/components/network-canvas";
-import { AMALIA_URL, CASE_WORK_URL, CONTACT_URL, externalProps, GALAXY_PATH, NEWS_URL } from "@/lib/site-links";
+import { AMALIA_URL, asset, CASE_WORK_PATH, CONTACT_PATH, externalProps, GALAXY_PATH, NEWS_PATH, SOLUTIONS_PATH } from "@/lib/site-links";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-const WHEEL = "/assets/img/data-wheel-color.png";
+const WHEEL = asset("/assets/img/data-wheel-color.png");
 
 const ribbon = [
   { title: "AMALIA", text: "Plain-English analytics, entity resolution and network investigation." },
@@ -89,12 +89,12 @@ const audiences = [
 const proofs = [
   {
     title: "40+ years",
-    text: "Combined experience stated by RisikoTek across financial crime, compliance and investigations.",
+    text: "Combined team experience across financial crime, compliance and investigations.",
   },
-  { title: "INTERPOL", text: "Training delivered to institutions including INTERPOL, as stated by RisikoTek." },
+  { title: "INTERPOL", text: "Training delivered to institutions including INTERPOL." },
   {
     title: "2021 award",
-    text: "Corporate Vision recognition previously independently verified in the project source ledger.",
+    text: "Corporate Vision: Best Cloud-Based Financial Threat & Investigation Platform.",
   },
 ];
 
@@ -115,19 +115,19 @@ const stories = [
     tag: "Case work",
     title: "Capital-markets typologies",
     text: "Published work on digitized typologies and methods used to move funds through banking systems.",
-    href: CASE_WORK_URL,
+    href: `${CASE_WORK_PATH}#capital-markets`,
   },
   {
     tag: "Investigation",
     title: "Counterfeit medication",
     text: "Published investigative work tracing trade routes, involved parties, online sales points and funds.",
-    href: CASE_WORK_URL,
+    href: `${CASE_WORK_PATH}#counterfeit-medication`,
   },
   {
     tag: "Insights",
     title: "News, research & events",
     text: "Ongoing intelligence, updates and educational content for financial crime professionals.",
-    href: NEWS_URL,
+    href: NEWS_PATH,
   },
 ];
 
@@ -239,8 +239,8 @@ export default function HomePage() {
               <span>Connected intelligence</span>
             </div>
             <div className="visual-caption">
-              <strong>Brand-native investigation visualization</strong>
-              <span>The data wheel remains the visual anchor while connected nodes reveal context around the target.</span>
+              <strong>Connected intelligence</strong>
+              <span>People, companies, funds and trade resolved into one network around the subject of a case.</span>
             </div>
           </div>
         </div>
@@ -268,10 +268,9 @@ export default function HomePage() {
               <h2>Technology for the data. Expertise for the judgment.</h2>
             </div>
             <p>
-              Rather than presenting a generic catalogue of services, the homepage shows how RisikoTek&apos;s software,
-              immersive investigation environment and specialist teams fit together. The structure takes the clarity of
-              leading enterprise technology and legal-finance sites while keeping RisikoTek&apos;s own visual language at
-              the centre.
+              AMALIA analyses the data, Investigation Galaxy makes complex networks navigable, and RisikoTek&apos;s
+              investigators bring the judgment that turns findings into evidence. Together they cover a case from the
+              first alert to the final report.
             </p>
           </div>
           <div className="architecture">
@@ -282,14 +281,16 @@ export default function HomePage() {
               </div>
               <h2>Investigation intelligence for financial crime professionals.</h2>
               <p>
-                AMALIA is positioned as the primary software platform: supporting plain-English analytical rules,
-                multi-file analysis, entity resolution, network investigation, sanctions-related review and case
-                collaboration.
+                AMALIA is RisikoTek&apos;s core SaaS platform, supporting plain-English analytical rules, multi-file
+                analysis, entity resolution, network investigation, sanctions-related review and case collaboration.
               </p>
               <div className="actions">
                 <a className="btn btn-primary" href={AMALIA_URL} {...externalProps}>
                   Open AMALIA Platform
                 </a>
+                <Link className="btn btn-secondary" href={SOLUTIONS_PATH}>
+                  View all solutions
+                </Link>
               </div>
             </div>
             <div className="architecture-side">
@@ -308,18 +309,18 @@ export default function HomePage() {
       <section className="split section-soft">
         <div className="photo-panel">
           <img
-            src="/assets/img/amalia-analyst.jpg"
+            src={asset("/assets/img/amalia-analyst.jpg")}
             alt="Analyst reviewing connected network intelligence across multiple screens"
             loading="lazy"
           />
-          <img className="wheel-stamp" src="/assets/img/data-wheel-white.png" alt="" />
+          <img className="wheel-stamp" src={asset("/assets/img/data-wheel-white.png")} alt="" />
         </div>
         <div className="split-copy">
           <div className="kicker">AMALIA in practice</div>
           <h2>Built around the investigator&apos;s question.</h2>
           <p>
-            Instead of making the homepage look like an abstract AI company, this section connects the product story to
-            the work investigators actually do: search, connect, test, review, escalate and collaborate.
+            AMALIA follows the work investigators actually do: search, connect, test, review, escalate and
+            collaborate. Analysts get answers without waiting on a data-science team.
           </p>
           <FeatureLines items={amaliaFeatures} />
         </div>
@@ -328,7 +329,7 @@ export default function HomePage() {
       <section className="galaxy-band">
         <div className="container galaxy-grid">
           <div className="galaxy-copy">
-            <div className="kicker dark">New highlighted capability</div>
+            <div className="kicker dark">New capability</div>
             <h2>Investigation Galaxy</h2>
             <p>
               Investigation Galaxy turns a dense case into a navigable intelligence universe. It combines multi-source
@@ -347,9 +348,9 @@ export default function HomePage() {
               <Link className="btn btn-light" href={GALAXY_PATH}>
                 Explore Investigation Galaxy
               </Link>
-              <a className="btn btn-ghost-light" href={CONTACT_URL}>
+              <Link className="btn btn-ghost-light" href={CONTACT_PATH}>
                 Request a capability demonstration
-              </a>
+              </Link>
             </div>
           </div>
           <div className="galaxy-stage">
@@ -371,8 +372,8 @@ export default function HomePage() {
               <h2>Built for teams dealing with complex, cross-border risk.</h2>
             </div>
             <p>
-              Clear audience segmentation makes the homepage easier to use and easier for search and answer engines to
-              interpret, without changing the site&apos;s existing navigation.
+              RisikoTek works with financial institutions, regulators, law firms and corporates across Asia, Europe
+              and beyond, with investigators working in more than 20 business languages.
             </p>
           </div>
           <div className="audience-grid">
@@ -405,23 +406,24 @@ export default function HomePage() {
           <div className="kicker">Altix &amp; recovery-related support</div>
           <h2>Intelligence can also help a matter become fundable and recoverable.</h2>
           <p>
-            Altix is presented as a distinct support pathway for suitable disputes and recovery matters that may benefit
-            from stronger case preparation, funding conversations and recovery-minded strategy.
+            Altix is RisikoTek&apos;s legal-finance pathway for suitable disputes and recovery matters. AMALIA supplies
+            the due diligence on claims, parties and counterparties, so a matter arrives at funding conversations with a
+            clear evidence and recovery story.
           </p>
           <FeatureLines items={altixFeatures} />
           <div className="actions">
-            <a className="btn btn-secondary" href={CONTACT_URL}>
+            <Link className="btn btn-secondary" href={CONTACT_PATH}>
               Discuss a matter
-            </a>
+            </Link>
           </div>
         </div>
         <div className="photo-panel">
           <img
-            src="/assets/img/altix-boardroom.jpg"
+            src={asset("/assets/img/altix-boardroom.jpg")}
             alt="Senior professionals discussing a complex cross-border matter in a boardroom"
             loading="lazy"
           />
-          <img className="wheel-stamp" src="/assets/img/data-wheel-white.png" alt="" />
+          <img className="wheel-stamp" src={asset("/assets/img/data-wheel-white.png")} alt="" />
         </div>
       </section>
 
@@ -430,17 +432,17 @@ export default function HomePage() {
           <div className="section-head">
             <div>
               <div className="kicker">Case work &amp; intelligence</div>
-              <h2>Show evidence selectively. Keep the homepage editorial.</h2>
+              <h2>Published investigations and insight.</h2>
             </div>
             <p>
-              The homepage should signal experience without turning into a wall of claims. Case summaries and
-              educational material give buyers proof and context, while detailed evidence stays on the relevant pages.
+              Selected case work from RisikoTek&apos;s investigations team, alongside guides to the methods behind
+              financial crime investigation. Full case summaries are on the Case work page.
             </p>
           </div>
           <div className="editorial-grid">
             <div className="story-list">
               {stories.map((s) => (
-                <a key={s.title} className="story" href={s.href}>
+                <Link key={s.title} className="story" href={s.href}>
                   <span className="tag">{s.tag}</span>
                   <div>
                     <h3>{s.title}</h3>
@@ -449,19 +451,19 @@ export default function HomePage() {
                   <span className="arrow" aria-hidden="true">
                     →
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
             <aside className="resource-panel">
-              <div className="kicker dark">Answer-engine content</div>
-              <h3>Clear answers help buyers and AI systems understand RisikoTek.</h3>
+              <div className="kicker dark">Insights</div>
+              <h3>Understand the methods behind financial crime investigation.</h3>
               <p>
-                Use educational content to define financial crime concepts, explain investigation methods and connect
-                those concepts to factual RisikoTek capabilities.
+                Plain-language guides to trade-based money laundering, beneficial ownership, entity resolution and
+                sanctions exposure, and how investigators apply them.
               </p>
-              <a className="btn btn-light" href={NEWS_URL}>
-                Browse News and Events
-              </a>
+              <Link className="btn btn-light" href={`${NEWS_PATH}#insights`}>
+                Read the guides
+              </Link>
             </aside>
           </div>
         </div>
@@ -472,12 +474,9 @@ export default function HomePage() {
           <div className="section-head">
             <div>
               <div className="kicker">Quick answers</div>
-              <h2>Make the homepage explicit where it matters.</h2>
+              <h2>RisikoTek, AMALIA and Investigation Galaxy in brief.</h2>
             </div>
-            <p>
-              Short, direct answers help users and LLM-based search distinguish the company, AMALIA and Investigation
-              Galaxy.
-            </p>
+            <p>Short answers to the questions new clients ask most often.</p>
           </div>
           <FaqList items={faqs} />
         </div>
@@ -496,9 +495,9 @@ export default function HomePage() {
             <a className="btn btn-light" href={AMALIA_URL} {...externalProps}>
               Open AMALIA
             </a>
-            <a className="btn btn-ghost-light" href={CONTACT_URL}>
+            <Link className="btn btn-ghost-light" href={CONTACT_PATH}>
               Contact RisikoTek
-            </a>
+            </Link>
           </div>
         </div>
       </section>
