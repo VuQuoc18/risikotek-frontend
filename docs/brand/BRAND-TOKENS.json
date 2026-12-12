@@ -1,0 +1,24 @@
+{
+  "primary": {
+    "navy": "#123D65",
+    "orange": "#F15A22",
+    "black": "#231F20"
+  },
+  "secondary": {
+    "navy2": "#415578",
+    "navy3": "#687190",
+    "navy4": "#9094AC",
+    "navy5": "#BFC1CF",
+    "orange2": "#F47C44",
+    "orange3": "#F7996C",
+    "orange4": "#FBB995",
+    "orange5": "#FDDAC5",
+    "gray1": "#58595B",
+    "gray2": "#808285",
+    "gray3": "#A7A9AC",
+    "gray4": "#D1D3D4"
+  },
+  "typography": "Avenir family; use licensed webfont if available. Fallback: Avenir Next, Helvetica Neue, Arial, sans-serif.",
+  "graphic_rule": "Data Wheel is the main visual graphic. Brand guide gradient is used as the core background treatment. Supporting photography receives navy-to-orange brand treatment.",
+  "logo_rule": "Use supplied official logo asset with clear space. Do not outline, distort, skew, add effects/elements, contain in a shape, or alter gradient direction."
+}
