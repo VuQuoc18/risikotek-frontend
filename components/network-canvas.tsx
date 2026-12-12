@@ -30,6 +30,11 @@ export function NetworkCanvas({ mode }: { mode: Mode }) {
     let nodes: Node[] = [];
     let frame = 0;
     let visible = true;
+    // Signals: orange pulses that travel along live links, suggesting money or data moving through the network.
+    type Signal = { i: number; j: number; start: number };
+    let signals: Signal[] = [];
+    let lastSpawn = 0;
+    const SIGNAL_MS = 1100;
 
     const reset = () => {
       const r = canvas.getBoundingClientRect();
@@ -60,11 +65,13 @@ export function NetworkCanvas({ mode }: { mode: Mode }) {
       if (!visible) return;
       ctx.clearRect(0, 0, w, h);
       const pts = nodes.map((n) => ({ n, p: pos(n, t) }));
+      const edges: [number, number][] = [];
       ctx.lineWidth = 0.7;
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const d = Math.hypot(pts[i].p.x - pts[j].p.x, pts[i].p.y - pts[j].p.y);
           if (d < 78) {
+            edges.push([i, j]);
             ctx.strokeStyle = pts[i].n.hot
               ? `rgba(241,90,34,${(1 - d / 78) * 0.3})`
               : `rgba(255,255,255,${(1 - d / 78) * 0.13})`;
@@ -86,6 +93,30 @@ export function NetworkCanvas({ mode }: { mode: Mode }) {
           ctx.arc(p.x, p.y, n.size + 7, 0, Math.PI * 2);
           ctx.stroke();
         }
+      }
+      if (t - lastSpawn > (mode === "galaxy" ? 260 : 420) && edges.length && signals.length < 14) {
+        const [i, j] = edges[Math.floor(Math.random() * edges.length)];
+        signals.push(Math.random() > 0.5 ? { i, j, start: t } : { i: j, j: i, start: t });
+        lastSpawn = t;
+      }
+      signals = signals.filter((s) => t - s.start < SIGNAL_MS);
+      for (const s of signals) {
+        const k = (t - s.start) / SIGNAL_MS;
+        const a = pts[s.i].p;
+        const b = pts[s.j].p;
+        const x = a.x + (b.x - a.x) * k;
+        const y = a.y + (b.y - a.y) * k;
+        const fade = Math.sin(Math.PI * k);
+        ctx.strokeStyle = `rgba(241,90,34,${0.55 * fade})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(253,218,197,${fade})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
       }
       const cx = w * 0.5;
       const cy = h * 0.5;
@@ -137,6 +168,7 @@ export function NetworkStage({ mode }: { mode: Mode }) {
   return (
     <>
       <NetworkCanvas mode={mode} />
+      <span className="wheel-pulse" aria-hidden="true" />
       <img className="hero-wheel" src={asset("/assets/img/data-wheel-white.png")} alt="" />
     </>
   );

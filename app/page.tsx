@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqList } from "@/components/faq-list";
+import { Marquee } from "@/components/marquee";
 import { JsonLd } from "@/components/json-ld";
 import { NetworkStage } from "@/components/network-canvas";
 import { AMALIA_URL, asset, CASE_WORK_PATH, CONTACT_PATH, externalProps, GALAXY_PATH, NEWS_PATH, SOLUTIONS_PATH } from "@/lib/site-links";
@@ -259,6 +260,21 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <Marquee
+        label="Areas of investigation"
+        items={[
+          "Trade-based money laundering",
+          "Sanctions evasion",
+          "Beneficial ownership",
+          "Counterfeiting & illicit trade",
+          "Crypto & blockchain scams",
+          "Terrorism financing",
+          "Insurance fraud",
+          "Asset tracing & recovery",
+          "Corporate misconduct",
+        ]}
+      />
 
       <section className="section">
         <div className="container">

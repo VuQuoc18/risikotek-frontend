@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NetworkStage } from "@/components/network-canvas";
 
 export function PageHero({
   kicker,
@@ -13,6 +14,9 @@ export function PageHero({
 }) {
   return (
     <section className="page-hero">
+      <div className="page-hero-net" aria-hidden="true">
+        <NetworkStage mode="hero" />
+      </div>
       <div className="container page-hero-inner">
         <div className="kicker dark">{kicker}</div>
         <h1>{title}</h1>
