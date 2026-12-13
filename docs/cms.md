@@ -39,7 +39,7 @@ To add a block: define it in `cms/blocks.ts`, add a component and register it in
 
 | Name | Required | Purpose |
 |---|---|---|
-| `DATABASE_URL` (or `POSTGRES_URL`) | yes | Postgres connection string |
+| `DATABASE_URL` (or `POSTGRES_URL`, or `STORAGE_DATABASE_URL` when Neon was connected with the `STORAGE` prefix) | yes | Postgres connection string |
 | `PAYLOAD_SECRET` | yes | Long random string used to sign sessions. Generate with `openssl rand -hex 32`. Keep it stable. |
 | `BLOB_READ_WRITE_TOKEN` | on Vercel | Stores uploads in Vercel Blob. Without it uploads go to `./media` on local disk, which does not persist on Vercel. |
 | `NEXT_PUBLIC_SERVER_URL` | no | Public site URL for canonical and Open Graph links. Defaults to `https://risikotek.com`. |
@@ -47,7 +47,7 @@ To add a block: define it in `cms/blocks.ts`, add a component and register it in
 ## Deploying on Vercel
 
 1. Vercel project → **Storage** → **Create Database** → **Neon** (Postgres).
-   Connect it to the project for Production and Preview. This adds `DATABASE_URL`.
+   Connect it to the project for Production and Preview. This adds `DATABASE_URL` (or `STORAGE_DATABASE_URL` if you set the `STORAGE` prefix; both work).
 2. **Storage** → **Create** → **Blob**, connected to the same environments.
    This adds `BLOB_READ_WRITE_TOKEN`.
 3. **Settings → Environment Variables**: add `PAYLOAD_SECRET` for all environments,

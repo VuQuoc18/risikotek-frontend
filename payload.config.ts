@@ -24,8 +24,15 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
   db: postgresAdapter({
-    // Vercel's Neon integration provides DATABASE_URL (POSTGRES_URL on older stores).
-    pool: { connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL || "" },
+    // Vercel's Neon integration provides DATABASE_URL (POSTGRES_URL on older stores), or
+    // STORAGE_DATABASE_URL when the store was connected with the "STORAGE" prefix.
+    pool: {
+      connectionString:
+        process.env.DATABASE_URL ||
+        process.env.POSTGRES_URL ||
+        process.env.STORAGE_DATABASE_URL ||
+        "",
+    },
     // Schema changes and the initial content go through migrations, which `npm run build` applies
     // (the seed migration reads images from /public, which only exists at build time on Vercel).
     push: false,
