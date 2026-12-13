@@ -81,3 +81,8 @@ npm run dev
 
 After changing collections or blocks, run `npm run generate:types` and create a
 migration with `npm run payload migrate:create <name>`.
+
+Create migrations with `BLOB_READ_WRITE_TOKEN` set (any placeholder value works,
+for example `BLOB_READ_WRITE_TOKEN=vercel_blob_rw_placeholder`). The Blob storage
+plugin adds a column to `media` only while it is enabled, so a migration made
+without the token leaves that column out and the Vercel build fails.
