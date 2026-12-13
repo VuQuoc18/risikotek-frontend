@@ -1,14 +1,20 @@
-import { MetadataRoute } from "next";
-import { primaryNav, SITE_URL } from "@/lib/site-links";
+import type { MetadataRoute } from "next";
+import { getAllSlugs } from "@/lib/cms";
 
-export const dynamic = "force-static";
+const SITE = process.env.NEXT_PUBLIC_SERVER_URL || "https://risikotek.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  return primaryNav.map(({ href }) => ({
-    url: href === "/" ? SITE_URL : `${SITE_URL}${href}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: href === "/" ? 1.0 : 0.8,
-  }));
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  try {
+    const pages = await getAllSlugs();
+    return pages.map((p) => ({
+      url: p.slug === "home" ? SITE : `${SITE}/${p.slug}`,
+      lastModified: new Date(p.updatedAt),
+      changeFrequency: "monthly",
+      priority: p.slug === "home" ? 1 : 0.8,
+    }));
+  } catch {
+    return [{ url: SITE }];
+  }
 }

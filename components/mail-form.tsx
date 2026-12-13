@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CONTACT_EMAIL } from "@/lib/site-links";
 
 export type Field = {
   name: string;
@@ -19,12 +18,14 @@ export type Field = {
  */
 export function MailForm({
   id,
+  to,
   subject,
   fields,
   submitLabel,
   note,
 }: {
   id: string;
+  to: string;
   subject: string;
   fields: Field[];
   submitLabel: string;
@@ -38,7 +39,7 @@ export function MailForm({
     const body = fields
       .map((f) => `${f.label}: ${String(data.get(f.name) ?? "").trim() || "-"}`)
       .join("\n\n");
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   };
 
@@ -78,8 +79,8 @@ export function MailForm({
       </div>
       {opened && (
         <p className="form-status" role="status">
-          Your email app should now open with this message addressed to {CONTACT_EMAIL}. Press send there to deliver
-          it. If nothing opened, email {CONTACT_EMAIL} directly.
+          Your email app should now open with this message addressed to {to}. Press send there to deliver
+          it. If nothing opened, email {to} directly.
         </p>
       )}
     </form>

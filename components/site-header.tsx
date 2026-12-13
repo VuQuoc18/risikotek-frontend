@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AMALIA_URL, asset, externalProps, primaryNav } from "@/lib/site-links";
+import { CmsLink, type LinkData } from "@/components/cms-link";
+import { asset } from "@/lib/site-links";
 
-export function SiteHeader() {
+export type NavItem = LinkData & { highlight?: boolean | null; id?: string | null };
+
+export function SiteHeader({ nav, action }: { nav: NavItem[]; action?: LinkData | null }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -15,16 +18,23 @@ export function SiteHeader() {
           <img src={asset("/assets/img/risiko-logo-official.png")} alt="RisikoTek" width={154} height={60} />
         </Link>
         <nav className="main-nav" aria-label="Primary navigation">
-          {primaryNav.map((item) => (
-            <Link key={item.label} href={item.href} className={item.highlight ? "galaxy-tab" : undefined}>
+          {nav.map((item, i) => (
+            <CmsLink
+              key={item.id ?? i}
+              href={item.href}
+              newTab={item.newTab}
+              className={item.highlight ? "galaxy-tab" : undefined}
+            >
               {item.label}
-            </Link>
+            </CmsLink>
           ))}
         </nav>
         <div className="header-actions">
-          <a className="platform-link" href={AMALIA_URL} {...externalProps}>
-            Open AMALIA
-          </a>
+          {action?.href && (
+            <CmsLink className="platform-link" href={action.href} newTab={action.newTab}>
+              {action.label}
+            </CmsLink>
+          )}
           <button
             className="menu-btn"
             aria-label="Open navigation"
@@ -40,19 +50,22 @@ export function SiteHeader() {
       </div>
       <div id="mobile-nav" className={`container mobile-nav${open ? " open" : ""}`}>
         <div className="mobile-nav-grid">
-          {primaryNav.map((item) => (
-            <Link
-              key={item.label}
+          {nav.map((item, i) => (
+            <CmsLink
+              key={item.id ?? i}
               href={item.href}
+              newTab={item.newTab}
               className={item.highlight ? "galaxy-tab" : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}
-            </Link>
+            </CmsLink>
           ))}
-          <a href={AMALIA_URL} {...externalProps}>
-            Open AMALIA Platform
-          </a>
+          {action?.href && (
+            <CmsLink href={action.href} newTab={action.newTab}>
+              {action.label}
+            </CmsLink>
+          )}
         </div>
       </div>
     </header>
