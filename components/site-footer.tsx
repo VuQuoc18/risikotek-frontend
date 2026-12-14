@@ -22,7 +22,7 @@ export function SiteFooter({
         <div className="footer-grid">
           <div>
             <div className="footer-logo">
-              <img src={asset("/assets/img/risiko-logo-official.png")} alt="RisikoTek" width={132} height={52} />
+              <img src={asset("/assets/img/risiko-logo-white.png")} alt="RisikoTek" width={168} height={34} />
             </div>
             <p>
               {tagline}
