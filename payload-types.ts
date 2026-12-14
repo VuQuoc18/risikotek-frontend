@@ -525,6 +525,17 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            /**
+             * A short silent clip that loops beside the text, e.g. /assets/video/clip.mp4 or a full .mp4 URL.
+             */
+            video?: {
+              src?: string | null;
+              /**
+               * Shown before the video loads and for visitors who prefer reduced motion.
+               */
+              poster?: string | null;
+              caption?: string | null;
+            };
             id?: string | null;
             blockName?: string | null;
             blockType: 'callout';
@@ -705,6 +716,55 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'people';
+          }
+        | {
+            /**
+             * Optional. Lets links such as #services jump to this block. Letters, numbers and hyphens.
+             */
+            anchorId?: string | null;
+            background?: ('white' | 'soft' | 'blue') | null;
+            head?: {
+              kicker?: string | null;
+              title?: string | null;
+              text?: string | null;
+            };
+            role?: string | null;
+            name: string;
+            bio?: string | null;
+            facts?:
+              | {
+                  value: string;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            actions?:
+              | {
+                  label: string;
+                  /**
+                   * A page path such as /contact-us, an anchor such as #services, or a full URL.
+                   */
+                  href: string;
+                  style?: ('primary' | 'secondary' | 'light' | 'ghost-light') | null;
+                  newTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            media?: {
+              /**
+               * Small label, e.g. the broadcaster.
+               */
+              label?: string | null;
+              title?: string | null;
+              /**
+               * YouTube or Vimeo link (a start time such as ?t=1080 is kept), or a .mp4 file.
+               */
+              videoUrl?: string | null;
+              text?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'leaderFeature';
           }
         | {
             /**
@@ -1293,6 +1353,13 @@ export interface PagesSelect<T extends boolean = true> {
                     newTab?: T;
                     id?: T;
                   };
+              video?:
+                | T
+                | {
+                    src?: T;
+                    poster?: T;
+                    caption?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -1457,6 +1524,48 @@ export interface PagesSelect<T extends boolean = true> {
                     name?: T;
                     bio?: T;
                     id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        leaderFeature?:
+          | T
+          | {
+              anchorId?: T;
+              background?: T;
+              head?:
+                | T
+                | {
+                    kicker?: T;
+                    title?: T;
+                    text?: T;
+                  };
+              role?: T;
+              name?: T;
+              bio?: T;
+              facts?:
+                | T
+                | {
+                    value?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              actions?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    style?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              media?:
+                | T
+                | {
+                    label?: T;
+                    title?: T;
+                    videoUrl?: T;
+                    text?: T;
                   };
               id?: T;
               blockName?: T;

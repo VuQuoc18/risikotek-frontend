@@ -27,6 +27,7 @@ const registry: Record<LayoutBlock["blockType"], ComponentType<any>> = {
   caseList: L.CaseListBlock,
   timeline: L.TimelineBlock,
   people: L.PeopleBlock,
+  leaderFeature: L.LeaderFeatureBlock,
   guides: L.GuidesBlock,
   contactForm: L.ContactFormBlock,
 };

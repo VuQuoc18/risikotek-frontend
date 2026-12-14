@@ -271,6 +271,17 @@ export const Callout: Block = {
     { name: "title", type: "text" },
     { name: "text", type: "textarea" },
     actions,
+    {
+      name: "video",
+      type: "group",
+      label: "Video beside the text (optional)",
+      admin: { description: "A short silent clip that loops beside the text, e.g. /assets/video/clip.mp4 or a full .mp4 URL." },
+      fields: [
+        { name: "src", type: "text", label: "Video file URL (.mp4 or .webm)" },
+        { name: "poster", type: "text", label: "Still image URL", admin: { description: "Shown before the video loads and for visitors who prefer reduced motion." } },
+        { name: "caption", type: "text" },
+      ],
+    },
   ],
 };
 
@@ -466,6 +477,32 @@ export const ContactForm: Block = {
   ],
 };
 
+export const LeaderFeature: Block = {
+  slug: "leaderFeature",
+  labels: { singular: "Leader profile with video", plural: "Leader profiles" },
+  fields: [
+    anchorId,
+    background,
+    sectionHead,
+    { name: "role", type: "text" },
+    { name: "name", type: "text", required: true },
+    { name: "bio", type: "textarea" },
+    { name: "facts", type: "array", fields: [{ name: "value", type: "text", required: true }, { name: "text", type: "textarea" }] },
+    actions,
+    {
+      name: "media",
+      type: "group",
+      label: "Video panel",
+      fields: [
+        { name: "label", type: "text", admin: { description: "Small label, e.g. the broadcaster." } },
+        { name: "title", type: "text" },
+        { name: "videoUrl", type: "text", label: "Video URL", admin: { description: "YouTube or Vimeo link (a start time such as ?t=1080 is kept), or a .mp4 file." } },
+        { name: "text", type: "textarea" },
+      ],
+    },
+  ],
+};
+
 export const pageBlocks: Block[] = [
   HomeHero,
   GalaxyHero,
@@ -488,6 +525,7 @@ export const pageBlocks: Block[] = [
   CaseList,
   Timeline,
   People,
+  LeaderFeature,
   Guides,
   ContactForm,
 ];

@@ -14,6 +14,7 @@ editable blocks, and the header, footer and contact details live in one global.
 | **Pages** | One document per page. `slug` is the URL (`home` is the homepage). Add, reorder or remove blocks under *Page blocks*. SEO title and description are in the sidebar. New pages go live at `/<slug>`; add them to the navigation in Site settings. |
 | **Site settings** | Header navigation (tick *Highlight* on one item for the boxed Investigation Galaxy tab), the header button, contact email and phone, footer columns and text, and the **Popup**: the announcement that slides in at the bottom right. Set its text, links, where it shows and the delay there; add a YouTube, Vimeo or .mp4 link under *Preview video URL* and the main link plays that video. Visitors who close the popup see it again only when its title changes. |
 | **Media** | Images used by *Photo and text* blocks. Alt text is required. |
+| **Videos** | A *Callout* block can show a short silent clip beside its text (it loops, with a pause button). A *Leader profile with video* block embeds a YouTube or Vimeo link, keeping a start time such as `?t=1080`. Video files live in `public/assets/video/`; upload large files to a video host instead. |
 | **Users** | Admin accounts. |
 
 Saving a page or the settings refreshes the affected pages straight away; no
@@ -30,6 +31,7 @@ addressed to the Site settings email. Sending from the server is not set up yet.
 - `components/blocks/`: one React component per block; `render-blocks.tsx` maps `blockType` to a component
 - `migrations/`: database schema migrations. Data changes inside migrations use plain SQL: Payload's data API reads every column of the current schema, which an older migration may not have yet.
 - `seed/content.ts`: initial content; `npm run seed` loads it into a database that has no pages, and does nothing otherwise
+- `seed/updates.ts`: content changes for sites seeded earlier. `npm run seed` applies each one only while the page still holds the original seeded text, so CMS edits are never overwritten.
 
 To add a block: define it in `cms/blocks.ts`, add a component and register it in
 `components/blocks/render-blocks.tsx`, then run `npm run generate:types` and
@@ -83,7 +85,8 @@ npm run seed
 npm run dev
 ```
 
-After changing collections or blocks, run `npm run generate:types` and create a
+After changing collections or blocks, run `npm run generate:types` (with the
+placeholder `BLOB_READ_WRITE_TOKEN` below; `next build` also rewrites the file, without it) and create a
 migration with `npm run payload migrate:create <name>`.
 
 Create migrations with `BLOB_READ_WRITE_TOKEN` set (any placeholder value works,

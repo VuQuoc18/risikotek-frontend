@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CmsLink, type LinkData } from "@/components/cms-link";
 import { asset } from "@/lib/site-links";
+import { embedUrl } from "@/lib/video";
 
 export type Announcement = {
   enabled?: boolean | null;
@@ -18,15 +19,6 @@ export type Announcement = {
 };
 
 const STORAGE_KEY = "rt-popup-dismissed";
-
-/** YouTube and Vimeo links become embeddable player URLs; anything else plays in a <video> element. */
-function embedUrl(url: string): string | null {
-  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
-  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
-  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1`;
-  return null;
-}
 
 function readDismissed() {
   try {
@@ -89,7 +81,7 @@ export function AnnouncementPopup({ data }: { data?: Announcement | null }) {
   if (!open || !data) return null;
 
   const { primary, secondary, videoUrl } = data;
-  const embed = videoUrl ? embedUrl(videoUrl) : null;
+  const embed = videoUrl ? embedUrl(videoUrl, { autoplay: true }) : null;
 
   return (
     <>

@@ -1,4 +1,5 @@
 import { Actions, CmsLink } from "@/components/cms-link";
+import { AmbientVideo } from "@/components/ambient-video";
 import { FaqList } from "@/components/faq-list";
 import { NetworkStage } from "@/components/network-canvas";
 import { asset } from "@/lib/site-links";
@@ -272,15 +273,30 @@ export function FaqBlock(b: BlockOf<"faq">) {
 
 export function CalloutBlock(b: BlockOf<"callout">) {
   const answer = b.style === "answer";
+  const body = (
+    <>
+      <div className={answer ? "direct-answer" : "notice"} style={answer ? undefined : { margin: 0 }}>
+        {b.title && <strong>{b.title}</strong>}
+        {b.text && <p>{b.text}</p>}
+      </div>
+      <Actions actions={b.actions} />
+    </>
+  );
   return (
     <Section id={b.anchorId} background={b.background}>
       <div className="container">
         <SectionHead head={b.head} />
-        <div className={answer ? "direct-answer" : "notice"} style={answer ? undefined : { margin: 0 }}>
-          {b.title && <strong>{b.title}</strong>}
-          {b.text && <p>{b.text}</p>}
-        </div>
-        <Actions actions={b.actions} />
+        {b.video?.src ? (
+          <div className="callout-media">
+            <div>{body}</div>
+            <figure className="callout-video">
+              <AmbientVideo src={b.video.src} poster={b.video.poster} label={b.video.caption || b.title} />
+              {b.video.caption && <figcaption>{b.video.caption}</figcaption>}
+            </figure>
+          </div>
+        ) : (
+          body
+        )}
       </div>
     </Section>
   );

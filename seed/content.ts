@@ -86,6 +86,73 @@ export const settings = {
 type SeedBlock = { blockType: string; image?: SeedImage; [k: string]: any };
 export type SeedPage = { title: string; slug: string; meta: { title: string; description: string }; layout: SeedBlock[] };
 
+/** Looping product footage shown beside the Investigation Galaxy overview. */
+export const galaxyVideo = {
+  src: "/assets/video/investigation-galaxy-network.mp4",
+  poster: "/assets/video/investigation-galaxy-network.jpg",
+  caption: "Investigation Galaxy · network exploration",
+};
+
+/** Opening blocks of the About page: hero, CEO profile with the ABC feature, and what the feature covers. */
+export const aboutIntro: SeedBlock[] = [
+  {
+    blockType: "homeHero",
+    label: "About RisikoTek",
+    title: "Knowing what to look for.",
+    visualIndex: "",
+    lead: "RisikoTek brings together financial crime practitioners, investigation technology and data-led analysis to help teams understand complex networks, illicit markets and cross-border risk.",
+    captionTitle: "Financial Crime Intelligence",
+    captionText: "Technology supports the analysis. Practitioner experience shapes what to look for.",
+  },
+  {
+    blockType: "leaderFeature",
+    head: {
+      kicker: "Leadership & experience",
+      title: "Practitioner credibility behind the technology.",
+      text: "RisikoTek's founders bring more than 40 years of collective financial-sector experience, including leadership roles at global banks and critical financial institutions. The team combines that experience with investigation software, financial crime research and specialist advisory work.",
+    },
+    role: "CEO · Financial crime investigator",
+    name: "Elke Biechele",
+    bio: "Elke Biechele is RisikoTek's CEO and a Singapore-based financial crime investigator who has worked on money laundering and financial crime for two decades. Her work focuses on following illicit financial flows, understanding how criminal proceeds move through legitimate-looking businesses, and explaining the networks behind financial crime.\n\nAn award-winning career banker with over 25 years in financial services, she holds a technology prize for AI-enabled data-analytics software and has led RisikoTek since 2018.",
+    facts: [
+      { value: "20+ years", text: "Investigating money laundering and financial crime." },
+      { value: "ABC Foreign Correspondent", text: "Featured in the 2024 investigation into counterfeit fashion, organised crime and money laundering." },
+    ],
+    actions: [
+      btn("Watch Elke on ABC TV · from 18:00", "https://youtu.be/jd7wH3FUrs4?t=1080"),
+      btn("Read the ABC feature", "https://www.abc.net.au/news/2024-02-29/who-really-pays-the-price-for-your-fake-fashion-/103529918", "secondary"),
+    ],
+    media: {
+      label: "Australian ABC TV · Foreign Correspondent",
+      title: "Faking It",
+      videoUrl: "https://youtu.be/jd7wH3FUrs4?t=1080",
+      text: "Elke appears in ABC's coverage of counterfeit fashion and the financial networks around organised crime. The video starts at her segment, around the 18-minute mark.",
+    },
+  },
+  {
+    blockType: "cardGrid",
+    style: "audience",
+    columns: "4",
+    background: "soft",
+    head: {
+      kicker: "What Elke discusses in the ABC feature",
+      title: "Following the money behind illicit trade.",
+      text: "The ABC report uses counterfeit fashion as the entry point into a broader financial crime story: criminal income, money laundering, apparently legitimate businesses and cross-border movement of funds.",
+    },
+    cards: [
+      { label: "01 · MONEY", title: "Criminal proceeds", text: "Why the economics of counterfeiting can make it highly profitable for criminal groups." },
+      {
+        label: "02 · LAUNDERING",
+        title: "Legitimate-looking businesses",
+        text: "How restaurants and other businesses come under scrutiny when investigators ask how illicit gains are integrated back into the economy.",
+      },
+      { label: "03 · NETWORKS", title: "Cross-border movement", text: "Why tracing money becomes harder once funds move across jurisdictions and through international networks." },
+      { label: "04 · CONTEXT", title: "Organised crime", text: "How counterfeiting connects with organised crime, money laundering and other serious criminal activity." },
+    ],
+  },
+];
+
+
 const home: SeedPage = {
   title: "Home",
   slug: "home",
@@ -354,6 +421,7 @@ const galaxy: SeedPage = {
       },
       title: "Its purpose is to move investigations from fragmented information to connected understanding.",
       text: "It brings multi-source intelligence, AI-assisted discovery, immersive visual analytics and structured case management together in one environment.",
+      video: galaxyVideo,
     },
     {
       blockType: "cardGrid",
@@ -703,12 +771,7 @@ const about: SeedPage = {
       "RisikoTek is a Singapore-based RegTech and FinTech company founded in 2018 to combat financial crime through data intelligence, investigation software and expert services.",
   },
   layout: [
-    {
-      blockType: "pageHero",
-      kicker: "About RisikoTek",
-      title: "Financial crime intelligence. Knowing what to look for.",
-      lead: "RisikoTek is a Singapore-based RegTech and FinTech company that combines investigation software with practitioner expertise to help institutions find, understand and act on financial crime.",
-    },
+    ...aboutIntro,
     {
       blockType: "stats",
       head: {
@@ -732,11 +795,6 @@ const about: SeedPage = {
         text: "RisikoTek is led by people who have spent their careers inside financial services and investigations, bringing more than 25 years of experience in global financial investigation.",
       },
       people: [
-        {
-          role: "Chief Executive Officer",
-          name: "Elke Biechele",
-          bio: "Award-winning career banker with over 25 years in financial services, technology prize holder for AI-enabled data-analytics software, and serial entrepreneur. CEO of RisikoTek since 2018.",
-        },
         {
           role: "Managing Director & Partner, Europe",
           name: "Prof. Dr. Jochen Vogel",
@@ -775,9 +833,9 @@ const about: SeedPage = {
     },
     {
       blockType: "cta",
-      title: "Work with RisikoTek.",
-      text: "Talk to us about an investigation, a screening programme, training for your team or a partnership.",
-      actions: [btn("Contact us", "/contact-us", "light")],
+      title: "Meet the people behind the intelligence.",
+      text: "Talk to RisikoTek about AMALIA, Investigation Galaxy, complex investigations, compliance requirements or training.",
+      actions: [btn("Contact RisikoTek", "/contact-us", "light"), btn("Open AMALIA", AMALIA, "ghost-light")],
     },
   ],
 };

@@ -1,5 +1,6 @@
 import { MailForm } from "@/components/mail-form";
-import { CmsLink } from "@/components/cms-link";
+import { Actions, CmsLink } from "@/components/cms-link";
+import { embedUrl } from "@/lib/video";
 import { type BlockOf, Paragraphs, Section, SectionHead } from "./shared";
 
 export function CaseListBlock(b: BlockOf<"caseList">) {
@@ -103,6 +104,60 @@ export function PeopleBlock(b: BlockOf<"people">) {
               {p.bio && <p>{p.bio}</p>}
             </div>
           ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+export function LeaderFeatureBlock(b: BlockOf<"leaderFeature">) {
+  const m = b.media;
+  const embed = m?.videoUrl ? embedUrl(m.videoUrl) : null;
+  return (
+    <Section id={b.anchorId} background={b.background}>
+      <div className="container">
+        <SectionHead head={b.head} />
+        <div className={`leader-feature${m?.videoUrl ? "" : " single"}`}>
+          <div className="leader-copy">
+            {b.role && <span className="leader-role">{b.role}</span>}
+            <h2>{b.name}</h2>
+            <Paragraphs text={b.bio} />
+            {!!b.facts?.length && (
+              <div className="leader-facts">
+                {b.facts.map((f) => (
+                  <div key={f.id}>
+                    <strong>{f.value}</strong>
+                    {f.text && <span>{f.text}</span>}
+                  </div>
+                ))}
+              </div>
+            )}
+            <Actions actions={b.actions} />
+          </div>
+          {m?.videoUrl && (
+            <div className="leader-media">
+              {(m.label || m.title) && (
+                <div className="leader-media-head">
+                  {m.label && <span>{m.label}</span>}
+                  {m.title && <strong>{m.title}</strong>}
+                </div>
+              )}
+              <div className="leader-video">
+                {embed ? (
+                  <iframe
+                    src={embed}
+                    title={m.title || b.name}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video src={m.videoUrl} controls preload="metadata" playsInline />
+                )}
+              </div>
+              {m.text && <p>{m.text}</p>}
+            </div>
+          )}
         </div>
       </div>
     </Section>
