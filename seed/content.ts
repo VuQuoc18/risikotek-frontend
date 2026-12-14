@@ -86,8 +86,8 @@ const home: SeedPage = {
   layout: [
     {
       blockType: "homeHero",
-      label: "Financial Crime Intelligence · Knowing what to look for",
-      title: "See what connects the case.",
+      label: "Financial Crime Intelligence",
+      title: "Knowing what to look for.",
       lead: "RisikoTek combines investigation technology and practitioner expertise to connect people, companies, transactions, trade, evidence and risk across complex financial crime investigations.",
       actions: [btn("Explore AMALIA", AMALIA), btn("Enter Investigation Galaxy", "/investigation-galaxy", "secondary")],
       meta: [

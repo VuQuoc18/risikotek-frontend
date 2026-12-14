@@ -1,6 +1,7 @@
 import * as migration_20261213_033951_initial from "./20261213_033951_initial";
 import * as migration_20261213_035000_media_object_key from "./20261213_035000_media_object_key";
 import * as migration_20261213_040000_seed_content from "./20261213_040000_seed_content";
+import * as migration_20261214_100000_home_slogan from "./20261214_100000_home_slogan";
 
 export const migrations = [
   {
@@ -17,5 +18,10 @@ export const migrations = [
     up: migration_20261213_040000_seed_content.up,
     down: migration_20261213_040000_seed_content.down,
     name: "20261213_040000_seed_content",
+  },
+  {
+    up: migration_20261214_100000_home_slogan.up,
+    down: migration_20261214_100000_home_slogan.down,
+    name: "20261214_100000_home_slogan",
   },
 ];
