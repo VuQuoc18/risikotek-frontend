@@ -22,6 +22,24 @@ export const seedImages = {
 } as const;
 export type SeedImage = keyof typeof seedImages;
 
+/** Looping product footage shown beside the Investigation Galaxy overview. */
+export const galaxyVideo = {
+  src: "/assets/video/investigation-galaxy-network.mp4",
+  poster: "/assets/video/investigation-galaxy-network.jpg",
+  caption: "Investigation Galaxy · network exploration",
+};
+
+/** Heading, text and buttons around the preview video that the homepage popup opens. */
+export const galaxyVideoModal = {
+  kicker: "Investigation Galaxy · RisikoVR",
+  title: "See connected intelligence in motion.",
+  text: "Multi-source intelligence fusion, AI-assisted discovery and immersive network exploration in one investigative environment.",
+  actions: [
+    { label: "Explore Investigation Galaxy", href: "/investigation-galaxy", style: "primary" as const, newTab: false },
+    { label: "Request a capability demonstration", href: "/contact-us", style: "secondary" as const, newTab: false },
+  ],
+};
+
 export const settings = {
   navigation: [
     { label: "Home", href: "/" },
@@ -43,7 +61,9 @@ export const settings = {
     title: "Step inside Investigation Galaxy.",
     text: "See how RisikoVR turns fragmented intelligence into a navigable universe of entities, funding, trade and evidence.",
     primary: { label: "Watch the preview", href: "/investigation-galaxy", newTab: false },
-    videoUrl: "",
+    videoUrl: galaxyVideo.src,
+    videoPoster: galaxyVideo.poster,
+    modal: galaxyVideoModal,
     secondary: { label: "Explore Investigation Galaxy", href: "/investigation-galaxy", newTab: false },
   },
   phone: "+65 9734 9222",
@@ -85,13 +105,6 @@ export const settings = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type SeedBlock = { blockType: string; image?: SeedImage; [k: string]: any };
 export type SeedPage = { title: string; slug: string; meta: { title: string; description: string }; layout: SeedBlock[] };
-
-/** Looping product footage shown beside the Investigation Galaxy overview. */
-export const galaxyVideo = {
-  src: "/assets/video/investigation-galaxy-network.mp4",
-  poster: "/assets/video/investigation-galaxy-network.jpg",
-  caption: "Investigation Galaxy · network exploration",
-};
 
 /** Opening blocks of the About page: hero, CEO profile with the ABC feature, and what the feature covers. */
 export const aboutIntro: SeedBlock[] = [

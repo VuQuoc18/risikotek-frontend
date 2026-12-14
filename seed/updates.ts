@@ -1,5 +1,5 @@
 import type { Payload } from "payload";
-import { aboutIntro, galaxyVideo } from "./content";
+import { aboutIntro, galaxyVideo, galaxyVideoModal } from "./content";
 
 // Content changes for sites seeded before they were made. Each one checks for the original seeded text
 // and does nothing otherwise, so it is safe to run on every build and never overwrites CMS edits.
@@ -57,7 +57,20 @@ function galaxyVideoUpdate(layout: Block[]) {
   return changed ? next : null;
 }
 
+/** Homepage popup: "Watch the preview" plays the Investigation Galaxy footage in the video panel. */
+async function popupVideoUpdate(payload: Payload) {
+  const settings = await payload.findGlobal({ slug: "site-settings", depth: 0 });
+  const a = settings.announcement;
+  if (!a || a.title !== "Step inside Investigation Galaxy." || a.videoUrl || a.modal?.title) return;
+  await payload.updateGlobal({
+    slug: "site-settings",
+    data: { announcement: { ...a, videoUrl: galaxyVideo.src, videoPoster: galaxyVideo.poster, modal: galaxyVideoModal } },
+  });
+  payload.logger.info("Content update applied: popup preview video");
+}
+
 export async function applyContentUpdates(payload: Payload) {
   await updateLayout(payload, "about-us", aboutMediaUpdate, "About page media update");
   await updateLayout(payload, "investigation-galaxy", galaxyVideoUpdate, "Investigation Galaxy overview video");
+  await popupVideoUpdate(payload);
 }

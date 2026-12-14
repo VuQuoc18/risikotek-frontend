@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { revalidatePath } from "next/cache";
+import { actions } from "../fields";
 
 const linkFields = [
   { name: "label", type: "text", required: true },
@@ -86,6 +87,19 @@ export const SiteSettings: GlobalConfig = {
                     description:
                       "Optional. When set, the main link plays this video in a player instead of opening its link. Use a YouTube or Vimeo link, or a direct .mp4 or .webm file.",
                   },
+                },
+                {
+                  name: "videoPoster",
+                  type: "text",
+                  label: "Video still image URL",
+                  admin: { description: "Optional. Shown while an .mp4 or .webm file loads." },
+                },
+                {
+                  name: "modal",
+                  type: "group",
+                  label: "Video panel",
+                  admin: { description: "Heading, text and buttons around the video when it plays." },
+                  fields: [{ name: "kicker", type: "text" }, { name: "title", type: "text" }, { name: "text", type: "textarea" }, actions],
                 },
                 {
                   name: "secondary",

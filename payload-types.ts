@@ -1769,6 +1769,30 @@ export interface SiteSetting {
      * Optional. When set, the main link plays this video in a player instead of opening its link. Use a YouTube or Vimeo link, or a direct .mp4 or .webm file.
      */
     videoUrl?: string | null;
+    /**
+     * Optional. Shown while an .mp4 or .webm file loads.
+     */
+    videoPoster?: string | null;
+    /**
+     * Heading, text and buttons around the video when it plays.
+     */
+    modal?: {
+      kicker?: string | null;
+      title?: string | null;
+      text?: string | null;
+      actions?:
+        | {
+            label: string;
+            /**
+             * A page path such as /contact-us, an anchor such as #services, or a full URL.
+             */
+            href: string;
+            style?: ('primary' | 'secondary' | 'light' | 'ghost-light') | null;
+            newTab?: boolean | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
     secondary?: {
       label?: string | null;
       href?: string | null;
@@ -1837,6 +1861,23 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               newTab?: T;
             };
         videoUrl?: T;
+        videoPoster?: T;
+        modal?:
+          | T
+          | {
+              kicker?: T;
+              title?: T;
+              text?: T;
+              actions?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    style?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+            };
         secondary?:
           | T
           | {
