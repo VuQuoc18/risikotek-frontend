@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AnnouncementPopup, type Announcement } from "@/components/announcement-popup";
 import { JsonLd } from "@/components/json-ld";
 import { MotionEffects } from "@/components/motion-effects";
 import { SiteFooter } from "@/components/site-footer";
@@ -64,6 +65,7 @@ export default async function FrontendLayout({ children }: Readonly<{ children: 
           bottomLeft={s.bottomLeft}
           bottomRight={s.bottomRight}
         />
+        <AnnouncementPopup data={s.announcement as Announcement | undefined} />
         <MotionEffects />
       </body>
     </html>

@@ -1,29 +1,15 @@
-import type { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
-
-const OLD = { label: "Financial Crime Intelligence · Knowing what to look for", title: "See what connects the case." };
-const NEW = { label: "Financial Crime Intelligence", title: "Knowing what to look for." };
+import { type MigrateDownArgs, type MigrateUpArgs, sql } from "@payloadcms/db-postgres";
 
 // Swap the homepage hero slogan in databases seeded before the change.
 // Only text still matching the original seed is replaced, so edits made in the CMS are kept.
-async function swap(payload: MigrateUpArgs["payload"], req: MigrateUpArgs["req"], from: typeof OLD, to: typeof NEW) {
-  const { docs } = await payload.find({ collection: "pages", where: { slug: { equals: "home" } }, depth: 0, limit: 1, req });
-  const page = docs[0];
-  if (!page?.layout) return;
-  let changed = false;
-  const layout = page.layout.map((block) => {
-    if (block.blockType !== "homeHero") return block;
-    const next = { ...block };
-    if (next.title === from.title) ((next.title = to.title), (changed = true));
-    if (next.label === from.label) ((next.label = to.label), (changed = true));
-    return next;
-  });
-  if (changed) await payload.update({ collection: "pages", id: page.id, data: { layout }, req });
+export async function up({ db }: MigrateUpArgs): Promise<void> {
+  await db.execute(sql`
+    UPDATE "pages_blocks_home_hero" SET "title" = 'Knowing what to look for.' WHERE "title" = 'See what connects the case.';
+    UPDATE "pages_blocks_home_hero" SET "label" = 'Financial Crime Intelligence' WHERE "label" = 'Financial Crime Intelligence · Knowing what to look for';`);
 }
 
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
-  await swap(payload, req, OLD, NEW);
-}
-
-export async function down({ payload, req }: MigrateDownArgs): Promise<void> {
-  await swap(payload, req, NEW, OLD);
+export async function down({ db }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`
+    UPDATE "pages_blocks_home_hero" SET "title" = 'See what connects the case.' WHERE "title" = 'Knowing what to look for.';
+    UPDATE "pages_blocks_home_hero" SET "label" = 'Financial Crime Intelligence · Knowing what to look for' WHERE "label" = 'Financial Crime Intelligence';`);
 }

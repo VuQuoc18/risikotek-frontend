@@ -1644,6 +1644,28 @@ export interface SiteSetting {
    * e.g. tel:+6597349222
    */
   phoneHref?: string | null;
+  announcement?: {
+    enabled?: boolean | null;
+    showOn?: ('home' | 'all') | null;
+    delay?: number | null;
+    kicker?: string | null;
+    title?: string | null;
+    text?: string | null;
+    primary?: {
+      label?: string | null;
+      href?: string | null;
+      newTab?: boolean | null;
+    };
+    /**
+     * Optional. When set, the main link plays this video in a player instead of opening its link. Use a YouTube or Vimeo link, or a direct .mp4 or .webm file.
+     */
+    videoUrl?: string | null;
+    secondary?: {
+      label?: string | null;
+      href?: string | null;
+      newTab?: boolean | null;
+    };
+  };
   tagline?: string | null;
   taglineStrong?: string | null;
   columns?:
@@ -1689,6 +1711,31 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   phone?: T;
   phoneHref?: T;
+  announcement?:
+    | T
+    | {
+        enabled?: T;
+        showOn?: T;
+        delay?: T;
+        kicker?: T;
+        title?: T;
+        text?: T;
+        primary?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              newTab?: T;
+            };
+        videoUrl?: T;
+        secondary?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              newTab?: T;
+            };
+      };
   tagline?: T;
   taglineStrong?: T;
   columns?:

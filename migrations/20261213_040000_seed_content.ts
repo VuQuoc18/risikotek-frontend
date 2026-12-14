@@ -1,11 +1,8 @@
 import type { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
-import { seed } from "../seed";
 
-// Loads the initial site content into an empty database. Does nothing if pages already exist.
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
-  await seed(payload, req);
-}
+// Seeding used to run here. It now runs after all migrations (`npm run seed`), because Payload's data API
+// reads every column of the current schema, which later migrations may not have created yet.
+// Kept as a no-op so databases that already recorded it stay consistent.
+export async function up(_args: MigrateUpArgs): Promise<void> {}
 
-export async function down(_args: MigrateDownArgs): Promise<void> {
-  // Content is left in place: it may have been edited in the CMS since it was seeded.
-}
+export async function down(_args: MigrateDownArgs): Promise<void> {}

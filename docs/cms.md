@@ -12,7 +12,7 @@ editable blocks, and the header, footer and contact details live in one global.
 | In the admin | Controls |
 |---|---|
 | **Pages** | One document per page. `slug` is the URL (`home` is the homepage). Add, reorder or remove blocks under *Page blocks*. SEO title and description are in the sidebar. New pages go live at `/<slug>`; add them to the navigation in Site settings. |
-| **Site settings** | Header navigation (tick *Highlight* on one item for the boxed Investigation Galaxy tab), the header button, contact email and phone, and footer columns and text. |
+| **Site settings** | Header navigation (tick *Highlight* on one item for the boxed Investigation Galaxy tab), the header button, contact email and phone, footer columns and text, and the **Popup**: the announcement that slides in at the bottom right. Set its text, links, where it shows and the delay there; add a YouTube, Vimeo or .mp4 link under *Preview video URL* and the main link plays that video. Visitors who close the popup see it again only when its title changes. |
 | **Media** | Images used by *Photo and text* blocks. Alt text is required. |
 | **Users** | Admin accounts. |
 
@@ -28,8 +28,8 @@ addressed to the Site settings email. Sending from the server is not set up yet.
 - `cms/blocks.ts`: block definitions (fields editors see); `cms/fields.ts` holds shared field helpers
 - `cms/collections/`, `cms/globals/`: Pages, Media, Users, Site settings
 - `components/blocks/`: one React component per block; `render-blocks.tsx` maps `blockType` to a component
-- `migrations/`: database schema migrations, plus the one-off seed migration
-- `seed/content.ts`: initial content, loaded once into an empty database
+- `migrations/`: database schema migrations. Data changes inside migrations use plain SQL: Payload's data API reads every column of the current schema, which an older migration may not have yet.
+- `seed/content.ts`: initial content; `npm run seed` loads it into a database that has no pages, and does nothing otherwise
 
 To add a block: define it in `cms/blocks.ts`, add a component and register it in
 `components/blocks/render-blocks.tsx`, then run `npm run generate:types` and
@@ -52,8 +52,8 @@ To add a block: define it in `cms/blocks.ts`, add a component and register it in
    This adds `BLOB_READ_WRITE_TOKEN`.
 3. **Settings → Environment Variables**: add `PAYLOAD_SECRET` for all environments,
    and `NEXT_PUBLIC_SERVER_URL` if you want it.
-4. Redeploy. `npm run build` runs `payload migrate` first: it creates the tables and,
-   on an empty database, loads the initial content and images.
+4. Redeploy. `npm run build` runs `payload migrate`, then `npm run seed`: it creates or
+   updates the tables and, on an empty database, loads the initial content and images.
 5. Open `/admin` on the deployment and create the first user.
 
 Preview and Production share the database when both are connected to the same
@@ -73,6 +73,10 @@ export DATABASE_URL=postgres://user:pass@localhost:5432/risikotek PAYLOAD_SECRET
 
 ```bash
 npm run payload migrate
+```
+
+```bash
+npm run seed
 ```
 
 ```bash

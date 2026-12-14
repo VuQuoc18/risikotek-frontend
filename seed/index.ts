@@ -6,7 +6,7 @@ import { pages, seedImages, settings, type SeedImage } from "./content";
 const imgDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/assets/img");
 
 /**
- * Loads the initial site content. Runs once, from a migration, when the database has no pages.
+ * Loads the initial site content into a database that has no pages. Run after migrations by `npm run seed`.
  * Images are uploaded to the Media collection; blocks reference them by id.
  */
 export async function seed(payload: Payload, req?: PayloadRequest) {
