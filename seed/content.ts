@@ -170,9 +170,9 @@ const home: SeedPage = {
   title: "Home",
   slug: "home",
   meta: {
-    title: "RisikoTek | Financial Crime Intelligence & Investigation Technology",
+    title: "RisikoTek | Financial Crime Intelligence & Investigations",
     description:
-      "RisikoTek combines AMALIA investigation software, Investigation Galaxy immersive intelligence and specialist financial crime services for complex investigations, compliance and recovery-related work.",
+      "AMALIA investigation software, Investigation Galaxy immersive intelligence and specialist services for complex financial crime, compliance and recovery work.",
   },
   layout: [
     {
@@ -409,9 +409,9 @@ const galaxy: SeedPage = {
   title: "Investigation Galaxy",
   slug: "investigation-galaxy",
   meta: {
-    title: "Investigation Galaxy | RisikoTek Immersive Intelligence Platform",
+    title: "Investigation Galaxy | Immersive Intelligence | RisikoTek",
     description:
-      "Investigation Galaxy is RisikoTek's immersive intelligence environment for multi-source intelligence fusion, AI-assisted discovery, natural-language querying, network exploration and desktop or VR visual analytics.",
+      "Investigation Galaxy (RisikoVR) fuses multi-source intelligence with AI-assisted discovery, natural-language search and desktop or VR network exploration.",
   },
   layout: [
     {
@@ -536,9 +536,9 @@ const solutions: SeedPage = {
   title: "Solutions",
   slug: "solutions",
   meta: {
-    title: "Solutions | RisikoTek",
+    title: "Solutions | Investigation Software & Services | RisikoTek",
     description:
-      "AMALIA investigation software, Investigation Galaxy immersive intelligence, expert investigation and due diligence services, training and Altix legal-finance support from RisikoTek.",
+      "AMALIA investigation software, Investigation Galaxy, expert investigations, due diligence, training and Altix legal-finance support from RisikoTek.",
   },
   layout: [
     {
@@ -678,9 +678,9 @@ const caseWork: SeedPage = {
   title: "Case work",
   slug: "case-work",
   meta: {
-    title: "Case work | RisikoTek",
+    title: "Case Work | Financial Crime Investigations | RisikoTek",
     description:
-      "Published RisikoTek case work: capital-markets typologies, counterfeit medication supply chains, government asset tracing and illegal wildlife trade networks.",
+      "RisikoTek case work: capital-markets typologies, counterfeit medicine supply chains, government asset tracing and illegal wildlife trade networks.",
   },
   layout: [
     {
@@ -779,9 +779,9 @@ const about: SeedPage = {
   title: "About Us",
   slug: "about-us",
   meta: {
-    title: "About Us | RisikoTek",
+    title: "About RisikoTek | Financial Crime Intelligence, Singapore",
     description:
-      "RisikoTek is a Singapore-based RegTech and FinTech company founded in 2018 to combat financial crime through data intelligence, investigation software and expert services.",
+      "RisikoTek is a Singapore-based financial crime intelligence company. Meet CEO Elke Biechele, featured on ABC TV, and the team behind AMALIA.",
   },
   layout: [
     ...aboutIntro,
@@ -857,9 +857,9 @@ const news: SeedPage = {
   title: "News and Events",
   slug: "news-and-events",
   meta: {
-    title: "News and Events | RisikoTek",
+    title: "News and Events | Recognition, Media & Insights | RisikoTek",
     description:
-      "RisikoTek recognition, media coverage, training and plain-language guides to trade-based money laundering, beneficial ownership, entity resolution and sanctions exposure.",
+      "RisikoTek awards, media coverage, training and plain-language guides to trade-based money laundering, beneficial ownership and sanctions exposure.",
   },
   layout: [
     {
@@ -962,8 +962,9 @@ const contact: SeedPage = {
   title: "Contact us",
   slug: "contact-us",
   meta: {
-    title: "Contact us | RisikoTek",
-    description: "Contact RisikoTek about AMALIA, Investigation Galaxy, investigations, due diligence, training or a recovery-related matter.",
+    title: "Contact RisikoTek | Demos, Investigations & Training",
+    description:
+      "Contact RisikoTek about AMALIA, Investigation Galaxy, investigations, due diligence, training or a recovery-related matter.",
   },
   layout: [
     {
@@ -1022,8 +1023,9 @@ const report: SeedPage = {
   title: "Report a Crime",
   slug: "report-crime",
   meta: {
-    title: "Report a Crime | RisikoTek",
-    description: "Report suspected financial crime, counterfeiting, scams or illicit trade to RisikoTek's investigations team.",
+    title: "Report a Financial Crime | RisikoTek",
+    description:
+      "Report suspected financial crime, counterfeiting, scams or illicit trade to RisikoTek's investigations team, in confidence.",
   },
   layout: [
     {

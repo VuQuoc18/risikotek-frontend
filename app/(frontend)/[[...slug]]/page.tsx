@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { RenderBlocks } from "@/components/blocks/render-blocks";
 import { getAllSlugs, getPage, getSettings } from "@/lib/cms";
+import { socialMeta } from "@/lib/seo";
 
 type Args = { params: Promise<{ slug?: string[] }> };
 
@@ -26,11 +27,13 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const page = await getPage(toSlug(slug));
   if (!page) return {};
   const path = page.slug === "home" ? "/" : `/${page.slug}`;
+  const title = page.meta?.title || `${page.title} | RisikoTek`;
+  const description = page.meta?.description || undefined;
   return {
-    title: page.meta?.title || `${page.title} | RisikoTek`,
-    description: page.meta?.description || undefined,
+    title,
+    description,
     alternates: { canonical: path },
-    openGraph: { title: page.meta?.title || page.title, description: page.meta?.description || undefined, url: path },
+    ...socialMeta({ title, description, path }),
   };
 }
 

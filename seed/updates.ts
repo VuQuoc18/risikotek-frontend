@@ -1,5 +1,5 @@
 import type { Payload } from "payload";
-import { aboutIntro, galaxyVideo, galaxyVideoModal } from "./content";
+import { aboutIntro, galaxyVideo, galaxyVideoModal, pages } from "./content";
 
 // Content changes for sites seeded before they were made. Each one checks for the original seeded text
 // and does nothing otherwise, so it is safe to run on every build and never overwrites CMS edits.
@@ -69,8 +69,34 @@ async function popupVideoUpdate(payload: Payload) {
   payload.logger.info("Content update applied: popup preview video");
 }
 
+// Browser titles the site was first seeded with. A page whose title is still one of these gets the
+// current seeded title and description; a title edited in the CMS is left alone.
+const originalSeoTitles: Record<string, string> = {
+  home: "RisikoTek | Financial Crime Intelligence & Investigation Technology",
+  "investigation-galaxy": "Investigation Galaxy | RisikoTek Immersive Intelligence Platform",
+  solutions: "Solutions | RisikoTek",
+  "case-work": "Case work | RisikoTek",
+  "about-us": "About Us | RisikoTek",
+  "news-and-events": "News and Events | RisikoTek",
+  "contact-us": "Contact us | RisikoTek",
+  "report-crime": "Report a Crime | RisikoTek",
+};
+
+async function seoUpdate(payload: Payload) {
+  for (const seeded of pages) {
+    const original = originalSeoTitles[seeded.slug];
+    if (!original) continue;
+    const { docs } = await payload.find({ collection: "pages", where: { slug: { equals: seeded.slug } }, depth: 0, limit: 1 });
+    const page = docs[0];
+    if (!page || page.meta?.title !== original) continue;
+    await payload.update({ collection: "pages", id: page.id, data: { meta: seeded.meta } });
+    payload.logger.info(`Content update applied: SEO title and description for ${seeded.slug}`);
+  }
+}
+
 export async function applyContentUpdates(payload: Payload) {
   await updateLayout(payload, "about-us", aboutMediaUpdate, "About page media update");
   await updateLayout(payload, "investigation-galaxy", galaxyVideoUpdate, "Investigation Galaxy overview video");
   await popupVideoUpdate(payload);
+  await seoUpdate(payload);
 }

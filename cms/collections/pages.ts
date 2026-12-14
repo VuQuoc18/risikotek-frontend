@@ -43,8 +43,17 @@ export const Pages: CollectionConfig = {
       label: "SEO",
       admin: { position: "sidebar" },
       fields: [
-        { name: "title", type: "text", label: "Browser title" },
-        { name: "description", type: "textarea" },
+        {
+          name: "title",
+          type: "text",
+          label: "Browser title",
+          admin: { description: "Shown in search results and browser tabs. Aim for 50–60 characters, ending in “| RisikoTek”." },
+        },
+        {
+          name: "description",
+          type: "textarea",
+          admin: { description: "Summary shown under the title in search results and link previews. Aim for 140–160 characters." },
+        },
       ],
     },
     { name: "layout", type: "blocks", label: "Page blocks", blocks: pageBlocks },

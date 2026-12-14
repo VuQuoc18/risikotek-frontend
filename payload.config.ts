@@ -17,7 +17,13 @@ export default buildConfig({
     user: Users.slug,
     avatar: "default",
     importMap: { baseDir: dirname },
-    meta: { titleSuffix: " · RisikoTek CMS" },
+    meta: {
+      titleSuffix: " · RisikoTek CMS",
+      icons: [
+        { rel: "icon", type: "image/x-icon", url: "/favicon.ico" },
+        { rel: "apple-touch-icon", type: "image/png", url: "/apple-icon.png" },
+      ],
+    },
   },
   collections: [Pages, Media, Users],
   globals: [SiteSettings],

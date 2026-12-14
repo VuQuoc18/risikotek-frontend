@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AnnouncementPopup, type Announcement } from "@/components/announcement-popup";
 import { JsonLd } from "@/components/json-ld";
@@ -6,16 +6,24 @@ import { MotionEffects } from "@/components/motion-effects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getSettings } from "@/lib/cms";
+import { SITE_NAME, SITE_URL, socialMeta } from "@/lib/seo";
+
+const defaultTitle = "RisikoTek | Financial Crime Intelligence & Investigations";
+const defaultDescription =
+  "AMALIA investigation software, Investigation Galaxy immersive intelligence and specialist services for complex financial crime, compliance and recovery work.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || "https://risikotek.com"),
-  title: "RisikoTek | Financial Crime Intelligence & Investigation Technology",
-  description:
-    "RisikoTek combines AMALIA investigation software, Investigation Galaxy immersive intelligence and specialist financial crime services for complex investigations, compliance and recovery-related work.",
-  openGraph: { siteName: "RisikoTek", type: "website", locale: "en_US", images: ["/assets/img/brand-gradient.jpg"] },
-  twitter: { card: "summary_large_image" },
+  metadataBase: new URL(SITE_URL),
+  title: defaultTitle,
+  description: defaultDescription,
+  applicationName: SITE_NAME,
+  manifest: "/manifest.webmanifest",
+  formatDetection: { telephone: false, email: false, address: false },
   robots: { index: true, follow: true },
+  ...socialMeta({ title: defaultTitle, description: defaultDescription, path: "/" }),
 };
+
+export const viewport: Viewport = { themeColor: "#123D65" };
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -26,8 +34,20 @@ const orgJsonLd = {
       name: "RisikoTek",
       legalName: "RisikoTek Pte. Ltd.",
       url: "https://risikotek.com/",
+      logo: "https://risikotek.com/icons/icon-512.png",
+      email: "info@risikotek.com",
+      telephone: "+65 9734 9222",
+      address: { "@type": "PostalAddress", addressCountry: "SG" },
       description:
         "RisikoTek combines investigation software and specialist services for complex financial crime, intelligence and compliance work.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://risikotek.com/#website",
+      name: "RisikoTek",
+      url: "https://risikotek.com/",
+      publisher: { "@id": "https://risikotek.com/#organization" },
+      inLanguage: "en",
     },
     {
       "@type": "SoftwareApplication",
