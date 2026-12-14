@@ -248,3 +248,9 @@ h1,h2,h3{margin-top:0;color:var(--rt-blue)}h1{font-size:clamp(3.4rem,6.4vw,6.8re
 
 @media(max-width:900px){.leader-feature,.callout-media{grid-template-columns:1fr}.callout-media{gap:32px}}
 @media(max-width:560px){.leader-copy,.leader-media{padding:26px}.leader-facts{grid-template-columns:1fr}.leader-facts>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:14px}}
+
+/* Hero facts row: equal spacing on both sides of each divider, and line spacing that matches the small text */
+.hero-meta div{padding:14px 16px}
+.hero-meta div:first-child{padding-left:0}
+.hero-meta span{display:block;margin-top:3px;line-height:1.45}
+@media(max-width:760px){.hero-meta div,.hero-meta div:last-child{padding-left:0;padding-right:0}}
